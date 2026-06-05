@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /home/sotatek/Downloads -name \"*.png\" 2>/dev/null | head -20)",
+      "Read(//home/sotatek/Downloads/**)",
+      "Bash(curl -s -o /home/sotatek/Downloads/MiniMax-M2.7/2042186777157972122/structure.png \"https://minimax-algeng-chat-tts-us.oss-us-east-1.aliyuncs.com/ccv2%2F2026-06-02%2FMiniMax-M2.7%2F2042186777157972122%2F69c95dfb7a03445ebce7dcbe391fcfcd48fa1a34b8993158bc2cf6dc11d39ae2..png?Expires=1780472985&OSSAccessKeyId=LTAI5tCpJNKCf5EkQHSuL9xg&Signature=f8pNcJMesC6A4ElHDoFCU8CJksM%3D\")",
+      "Bash(mkdir -p \"/home/sotatek/Downloads/MiniMax-M2.7/2042186777157972122\")",
+      "Bash(curl -L -o \"/home/sotatek/Downloads/MiniMax-M2.7/2042186777157972122/structure.png\" \"https://minimax-algeng-chat-tts-us.oss-us-east-1.aliyuncs.com/ccv2%2F2026-06-02%2FMiniMax-M2.7%2F2042186777157972122%2F69c95dfb7a03445ebce7dcbe391fcfcd48fa1a34b8993158bc2cf6dc11d39ae2..png?Expires=1780472985&OSSAccessKeyId=LTAI5tCpJNKCf5EkQHSuL9xg&Signature=f8pNcJMesC6A4ElHDoFCU8CJksM%3D\")",
+      "Bash(xxd)",
+      "WebFetch(domain:minimax-algeng-chat-tts-us.oss-us-east-1.aliyuncs.com)",
+      "Bash(cp \"/home/sotatek/Downloads/MiniMax-M2.7/2042186777157972122/structure.png\" \"/home/sotatek/Downloads/EPCIS Files/structure_img.png\" && file \"/home/sotatek/Downloads/EPCIS Files/structure_img.png\")",
+      "Bash(identify \"/home/sotatek/Downloads/EPCIS Files/structure_img.png\")",
+      "Bash(convert \"/home/sotatek/Downloads/EPCIS Files/structure_img.png\" -resize 200% -sharpen 0x1 /tmp/structure_enhanced.png)",
+      "Bash(tesseract /tmp/structure_enhanced.png /tmp/structure_text --psm 6 -l eng)",
+      "Read(//tmp/**)",
+      "Bash(tesseract \"/home/sotatek/Downloads/EPCIS Files/structure_img.png\" stdout --psm 6)",
+      "Bash(apt list *)"
+    ],
+    "additionalDirectories": [
+      "/home/sotatek/Downloads/MiniMax-M2.7/2042186777157972122"
+    ]
+  }
+}

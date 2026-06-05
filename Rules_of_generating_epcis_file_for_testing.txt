@@ -1,0 +1,231 @@
+Các rules phải tuân thủ khi tạo EPCIS File:
+
+1. EPCIS File Header luôn luôn như dưới:
+<?xml version="1.0" encoding="UTF-8"?>
+<epcis:EPCISDocument
+    xmlns:sbdh="http://www.unece.org/cefact/namespaces/StandardBusinessDocumentHeader"
+    xmlns:cbvmda="urn:epcglobal:cbv:mda"
+    xmlns:epcis="urn:epcglobal:epcis:xsd:1" schemaVersion="1.2" creationDate="2026-04-06T08:00:00.00Z">
+    <EPCISHeader>
+        <sbdh:StandardBusinessDocumentHeader>
+            <sbdh:HeaderVersion>1.0</sbdh:HeaderVersion>
+            <sbdh:Sender>
+                <sbdh:Identifier Authority="SGLN">urn:epc:id:sgln:0030000.00002.1</sbdh:Identifier>
+            </sbdh:Sender>
+            <sbdh:Receiver>
+                <sbdh:Identifier Authority="GLN">1000001</sbdh:Identifier>
+            </sbdh:Receiver>
+            <sbdh:DocumentIdentification>
+                <sbdh:Standard>EPCglobal</sbdh:Standard>
+                <sbdh:TypeVersion>1.0</sbdh:TypeVersion>
+                <sbdh:InstanceIdentifier>FILE21-SGTIN-EXPIRY-TODAY-001</sbdh:InstanceIdentifier>
+                <sbdh:Type>Events</sbdh:Type>
+                <sbdh:CreationDateAndTime>2026-04-06T08:00:00.00Z</sbdh:CreationDateAndTime>
+            </sbdh:DocumentIdentification>
+        </sbdh:StandardBusinessDocumentHeader>
+    </EPCISHeader>
+
+2. EPCIS Body (Thẻ <EPCISBody></EPCISBody>):
+2.1 Commissioning Event Sample như dưới:
+            <ObjectEvent>
+                <eventTime>2025-07-01T08:00:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>file21-oe01-comm-sgtin-expiry-today</eventID>
+                </baseExtension>
+                <epcList>
+                    <epc>urn:epc:id:sgtin:9521999.100001.test_expired_today</epc>
+                </epcList>
+                <action>ADD</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:commissioning</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:active</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:0030000.00002.1</id>
+                </readPoint>
+                <bizLocation>
+                    <id>urn:epc:id:sgln:0030000.00002.1</id>
+                </bizLocation>
+                <extension>
+                    <ilmd>
+                        <cbvmda:lotNumber>LOT-B-TODAY</cbvmda:lotNumber>
+                        <cbvmda:itemExpirationDate>2026-04-07</cbvmda:itemExpirationDate>
+                    </ilmd>
+                </extension>
+            </ObjectEvent>
+Trong đó các thẻ sau giá trị được fixed không thay đổi:
+- action: ADD
+- bizStep: commissioning
+- disposition: active
+
+2.2 Aggregation Event Sample như dưới:
+            <AggregationEvent>
+                <eventTime>2025-07-06T09:00:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>file21-ae01-pack-sscc2</eventID>
+                </baseExtension>
+                <parentID>urn:epc:id:sscc:4670389.2000000012</parentID>
+                <childEPCs>
+                    <epc>urn:epc:id:sgtin:4670389.200001.SN-PA-095</epc>
+                    <epc>urn:epc:id:sgtin:4670389.200001.SN-PA-096</epc>
+                </childEPCs>
+                <action>ADD</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:packing</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:in_progress</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:4670389.00000.5</id>
+                </readPoint>
+                <bizLocation>
+                    <id>urn:epc:id:sgln:4670389.00000.5</id>
+                </bizLocation>
+            </AggregationEvent>
+Trong đó các thẻ sau giá trị được fixed không thay đổi:
+- action: ADD
+- bizStep:packing
+- disposition:in_progress
+
+2.3 Shipping Event Sample như dưới:
+            <ObjectEvent>
+                <eventTime>2025-07-07T08:00:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>file14-oe05-ship-sscc1-sscc3</eventID>
+                </baseExtension>
+                <epcList>
+                    <epc>urn:epc:id:sscc:4670389.2000000011</epc>
+                    <epc>urn:epc:id:sscc:4670389.2000000013</epc>
+                </epcList>
+                <action>OBSERVE</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:shipping</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:in_transit</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:4670389.00000.5</id>
+                </readPoint>
+                <bizTransactionList>
+                    <bizTransaction type="urn:epcglobal:cbv:btt:desadv">urn:epcglobal:cbv:bt:5000456000260:FILE14-DESADV-001</bizTransaction>
+                    <bizTransaction type="urn:epcglobal:cbv:btt:inv">urn:epcglobal:cbv:bt:4670389000015:FILE14-INV-001</bizTransaction>
+                </bizTransactionList>
+                <extension>
+                    <sourceList>
+                        <source type="urn:epcglobal:cbv:sdt:owning_party">urn:epc:id:sgln:4670389.00000.5</source>
+                        <source type="urn:epcglobal:cbv:sdt:location">urn:epc:id:sgln:4670389.00000.5</source>
+                    </sourceList>
+                    <destinationList>
+                        <destination type="urn:epcglobal:cbv:sdt:owning_party">urn:epc:id:sgln:0000010.00001.4</destination>
+                        <destination type="urn:epcglobal:cbv:sdt:location">urn:epc:id:sgln:0000010.00001.4</destination>
+                    </destinationList>
+                </extension>
+            </ObjectEvent>
+Trong đó các thẻ sau giá trị được fixed không thay đổi:
+- action: OBSERVE
+- bizStep:shipping
+- disposition:in_transit
+LƯU Ý QUAN TRỌNG: Shipping Event KHÔNG có thẻ <bizLocation>, chỉ có <readPoint>.
+Khác với Commissioning Event và Aggregation Event đều có cả <readPoint> và <bizLocation>.
+
+3. Định dạng file XML, nên SSCC và SGTIN chỉ sử dụng URN format, không dùng GS1 Link format. Cấu trúc như sau:
+# SSCC-18 digits = Extension Digit(1) + Company Prefix(N) + Serial Reference(16-N) + Check Digit(1)
+  URN format của SSCC = urn:epc:id:sscc:{Company Prefix}.{Extension Digit + Serial Reference}
+  -> Second segment của URN = Extension Digit + Serial Reference = 1 + (16-N) = 17-N digits
+  Format GS1 Link tương ứng: https://id.gs1.org/00/{SSCC-18}
+
+# GTIN-14 digits = Indicator Digit(1) + Company Prefix(N) + Item Reference(12-N) + Check Digit(1)
+  URN format của SGTIN = urn:epc:id:sgtin:{Company Prefix}.{Indicator Digit + Item Reference}.{Serial}
+  -> Second segment của URN = Indicator Digit + Item Reference = 1 + (12-N) = 13-N digits
+  Serial của SGTIN: random 1 đến 20 ký tự
+  Format GS1 Link tương ứng: https://id.gs1.org/01/{GTIN-14 digits}/21/{Serial}
+
+# GLN-13 digits = Company Prefix(N) + Location Reference(12-N) + Check Digit(1)
+  URN format của SGLN = urn:epc:id:sgln:{Company Prefix}.{Location Reference}.{Check Digit}
+  Format GS1 Link tương ứng: https://id.gs1.org/414/{GLN-13 digits}
+
+*Check Digit được tính toán theo chuẩn GS1
+
+Bảng tham khảo nhanh số digits của URN second segment theo GCP length (N):
+  GCP length | SGTIN 2nd seg (13-N) | SSCC 2nd seg (17-N)
+      6      |       7 digits       |      11 digits
+      7      |       6 digits       |      10 digits
+      8      |       5 digits       |       9 digits
+      9      |       4 digits       |       8 digits
+     10      |       3 digits       |       7 digits
+     11      |       2 digits       |       6 digits
+     12      |       1 digit        |       5 digits
+
+Cách tính URN từ GTIN-14 (bắt buộc thực hiện từng bước, không được đoán):
+  Bước 1: Xác định GCP length N
+  Bước 2: Indicator  = GTIN-14[0]
+  Bước 3: Company    = GTIN-14[1 : 1+N]
+  Bước 4: ItemRef    = GTIN-14[1+N : 13]
+  Bước 5: URN = urn:epc:id:sgtin:{Company}.{Indicator+ItemRef}.{Serial}
+  Kiểm tra: len(Indicator+ItemRef) phải bằng 13-N
+
+Cách tính URN từ SSCC-18 (bắt buộc thực hiện từng bước, không được đoán):
+  Bước 1: Xác định GCP length N
+  Bước 2: ExtDigit   = SSCC-18[0]
+  Bước 3: Company    = SSCC-18[1 : 1+N]
+  Bước 4: SerialRef  = SSCC-18[1+N : 17]
+  Bước 5: URN = urn:epc:id:sscc:{Company}.{ExtDigit+SerialRef}
+  Kiểm tra: len(ExtDigit+SerialRef) phải bằng 17-N
+
+4. Rule cho SSCC và SGTIN:
+- SSCC và SGTIN là unique trong toàn hệ thống, chỉ có thể được commissioning 1 lần duy nhất
+- Tất cả SSCC và SGTIN trong file bắt buộc phải được Commissioning
+
+5. Trong Aggregation Event, parent có thể là SSCC hoặc Tertiary SGTIN. Tối đa có 5 level đóng gói
+
+6. Một số định nghĩa:
+- Non-aggregated: item đó có Commisionning Event nhưng không nằm trong Aggregation Event nào
+- Expired: ExpirationDate của item đó < hôm nay
+
+7. Cuối file thì note lại cấu trúc đóng gói dạng tree trong một block comment. Sử dụng tiếng anh cho toàn bộ file. Lưu ý các item trong tree được note đủ thông tin dạng sau nếu có:
+# sourceList:owning_party: GLN-13
+# destinationList:owning_party: GLN-13
+# SSCC: SSCC-18 digits || SSCC URN format
+# SGTIN: GTIN-14 digits | Serial | Batch | ExpiryDate || SGTIN URN format
+# Notation cụ thể cho từng case, từng item, không dùng các dấu - liền nhau hoặc dấu + liền nhau bên trong comment
+# Dùng ký tự Unicode ├── cho node giữa và └── cho node cuối cùng. Ví dụ:
+
+lv1 Tertiary A: 14670389000002 | SN-TA-209 | LOT-TA-001 | 2027-12-31 [VALID]
+                || urn:epc:id:sgtin:4670389.100000.SN-TA-209
+  ├── lv2 Product A: 24670389000016 | SN-PA-333 | LOT-PA-001 | 2027-12-31 [VALID]
+  │                  || urn:epc:id:sgtin:4670389.200001.SN-PA-333
+  └── lv2 Product A: 24670389000016 | SN-PA-334 | LOT-PA-001 | 2027-12-31 [VALID]
+                     || urn:epc:id:sgtin:4670389.200001.SN-PA-334
+
+8. Danh sách các items đã được sử dụng sẽ được upload kèm file hướng dẫn này để check trùng:
+- File danh sách các SGTIN đã sử dụng được liệt kê ở dạng format GS1 Link: used_sgtin
+- File danh sách các SSCC đã sử dụng được liệt kê ở dạng format GS1 Link: used_sscc
+- Trước khi sử dụng bất kỳ SSCC hoặc SGTIN nào, bắt buộc phải convert URN format sang GS1 Link format theo rule 3, sau đó so sánh với danh sách used để đảm bảo không trùng lặp.
+
+9. (note only-không thực thi: người dùng prompt này có thể điều chỉnh lại rule này để cá nhân hóa data test)
+Các thẻ sau trong file được fixed giá trị không thay đổi:
+- readPoint: urn:epc:id:sgln:0030000.00002.1
+- bizLocation: urn:epc:id:sgln:0030000.00002.1
+- source type="urn:epcglobal:cbv:sdt:owning_party": urn:epc:id:sgln:0030000.00002.1
+- source type="urn:epcglobal:cbv:sdt:location": urn:epc:id:sgln:0030000.00002.1
+- destination type="urn:epcglobal:cbv:sdt:owning_party": urn:epc:id:sgln:0030000.00012.0
+- destination type="urn:epcglobal:cbv:sdt:location" : urn:epc:id:sgln:0030000.00012.0
+
+10.(note only-không thực thi: người dùng prompt này có thể điều chỉnh lại rule này để cá nhân hóa data test)
+Sử dụng một trong các Company prefix bên dưới để tạo SSCC:
+- 6285074
+
+11. (note only-không thực thi: người dùng prompt này có thể điều chỉnh lại rule này để cá nhân hóa data test)
+Sử dụng các GTIN sau để tạo SGTIN:
+- Product Para: 
+ + GTIN: 06285074023610
+- Product White: 
+ + GTIN: 06285074033619
+- Product Azith:
+ + GTIN: 06285074045711
+ + Tertiary GTIN: 16285074045725
+
+12. Mỗi lần tạo epcis file mới hoặc xóa bớt epcis file hoặc update một epcis file thì phải update lại data cho file used_sgtin và file used_sscc
+
+13. Bắt buộc tự kiểm tra các điểm sau trước khi xuất file:
+- URN second segment: tính lại digit count theo công thức ở rule 3, đếm ký tự thực tế và so sánh, không được đoán
+- Shipping Event: xác nhận không có thẻ <bizLocation>
+- Tất cả SSCC/SGTIN: đã convert sang GS1 Link và check với used list, không có trùng lặp
+- Tree comment cuối file: dùng ├── / └──, không có ký tự -- hoặc ++ liền nhau
+- Toàn bộ nội dung file dùng tiếng Anh
+- File used_sgtin và used_sscc đã được update đầy đủ

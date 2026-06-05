@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<epcis:EPCISDocument
+    xmlns:sbdh="http://www.unece.org/cefact/namespaces/StandardBusinessDocumentHeader"
+    xmlns:cbvmda="urn:epcglobal:cbv:mda"
+    xmlns:epcis="urn:epcglobal:epcis:xsd:1" schemaVersion="1.2" creationDate="2026-06-01T08:00:00.00Z">
+    <EPCISHeader>
+        <sbdh:StandardBusinessDocumentHeader>
+            <sbdh:HeaderVersion>1.0</sbdh:HeaderVersion>
+            <sbdh:Sender>
+                <sbdh:Identifier Authority="SGLN">urn:epc:id:sgln:0030000.10001.1</sbdh:Identifier>
+            </sbdh:Sender>
+            <sbdh:Receiver>
+                <sbdh:Identifier Authority="GLN">1000001</sbdh:Identifier>
+            </sbdh:Receiver>
+            <sbdh:DocumentIdentification>
+                <sbdh:Standard>EPCglobal</sbdh:Standard>
+                <sbdh:TypeVersion>1.0</sbdh:TypeVersion>
+                <sbdh:InstanceIdentifier>FILE-NEW-MULTI-BATCH-004</sbdh:InstanceIdentifier>
+                <sbdh:Type>Events</sbdh:Type>
+                <sbdh:CreationDateAndTime>2026-06-01T08:00:00.00Z</sbdh:CreationDateAndTime>
+            </sbdh:DocumentIdentification>
+        </sbdh:StandardBusinessDocumentHeader>
+    </EPCISHeader>
+    <EPCISBody>
+        <EventList>
+
+            <!-- ============================================================ -->
+            <!-- COMMISSIONING EVENTS                                          -->
+            <!-- ============================================================ -->
+
+            <!-- OE-01: Commission SSCC 1 (top-level pallet) -->
+            <ObjectEvent>
+                <eventTime>2026-06-01T08:00:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>new4-oe01-comm-sscc1</eventID>
+                </baseExtension>
+                <epcList>
+                    <epc>urn:epc:id:sscc:6285074.1000000078</epc>
+                </epcList>
+                <action>ADD</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:commissioning</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:active</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </readPoint>
+                <bizLocation>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </bizLocation>
+            </ObjectEvent>
+
+            <!-- OE-02: Commission SSCC 2 -->
+            <ObjectEvent>
+                <eventTime>2026-06-01T08:01:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>new4-oe02-comm-sscc2</eventID>
+                </baseExtension>
+                <epcList>
+                    <epc>urn:epc:id:sscc:6285074.1000000079</epc>
+                </epcList>
+                <action>ADD</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:commissioning</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:active</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </readPoint>
+                <bizLocation>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </bizLocation>
+            </ObjectEvent>
+
+            <!-- OE-03: Commission SSCC 3 -->
+            <ObjectEvent>
+                <eventTime>2026-06-01T08:02:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>new4-oe03-comm-sscc3</eventID>
+                </baseExtension>
+                <epcList>
+                    <epc>urn:epc:id:sscc:6285074.1000000080</epc>
+                </epcList>
+                <action>ADD</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:commissioning</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:active</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </readPoint>
+                <bizLocation>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </bizLocation>
+            </ObjectEvent>
+
+            <!-- OE-04: Commission Product Para - Batch A (LOT-PARA-D, exp 2027-11-30) -->
+            <!-- GTIN 06285074023610, GCP=7, 2nd_seg=002361, len=6 -->
+            <ObjectEvent>
+                <eventTime>2026-06-01T08:03:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>new4-oe04-comm-para-batch-d</eventID>
+                </baseExtension>
+                <epcList>
+                    <epc>urn:epc:id:sgtin:6285074.002361.SN-PARA-021</epc>
+                    <epc>urn:epc:id:sgtin:6285074.002361.SN-PARA-022</epc>
+                </epcList>
+                <action>ADD</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:commissioning</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:active</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </readPoint>
+                <bizLocation>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </bizLocation>
+                <extension>
+                    <ilmd>
+                        <cbvmda:lotNumber>LOT-PARA-D</cbvmda:lotNumber>
+                        <cbvmda:itemExpirationDate>2027-11-30</cbvmda:itemExpirationDate>
+                    </ilmd>
+                </extension>
+            </ObjectEvent>
+
+            <!-- OE-05: Commission Product Para - Batch E (LOT-PARA-E, exp 2028-02-28) -->
+            <ObjectEvent>
+                <eventTime>2026-06-01T08:04:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>new4-oe05-comm-para-batch-e</eventID>
+                </baseExtension>
+                <epcList>
+                    <epc>urn:epc:id:sgtin:6285074.002361.SN-PARA-023</epc>
+                    <epc>urn:epc:id:sgtin:6285074.002361.SN-PARA-024</epc>
+                </epcList>
+                <action>ADD</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:commissioning</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:active</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </readPoint>
+                <bizLocation>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </bizLocation>
+                <extension>
+                    <ilmd>
+                        <cbvmda:lotNumber>LOT-PARA-E</cbvmda:lotNumber>
+                        <cbvmda:itemExpirationDate>2028-02-28</cbvmda:itemExpirationDate>
+                    </ilmd>
+                </extension>
+            </ObjectEvent>
+
+            <!-- OE-06: Commission Product Para - Batch F (LOT-PARA-F, exp 2028-08-31) -->
+            <ObjectEvent>
+                <eventTime>2026-06-01T08:05:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>new4-oe06-comm-para-batch-f</eventID>
+                </baseExtension>
+                <epcList>
+                    <epc>urn:epc:id:sgtin:6285074.002361.SN-PARA-025</epc>
+                </epcList>
+                <action>ADD</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:commissioning</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:active</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </readPoint>
+                <bizLocation>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </bizLocation>
+                <extension>
+                    <ilmd>
+                        <cbvmda:lotNumber>LOT-PARA-F</cbvmda:lotNumber>
+                        <cbvmda:itemExpirationDate>2028-08-31</cbvmda:itemExpirationDate>
+                    </ilmd>
+                </extension>
+            </ObjectEvent>
+
+            <!-- OE-07: Commission Tertiary Azith (GTIN 16285074045725, GCP=7, 2nd_seg=104572, len=6) -->
+            <ObjectEvent>
+                <eventTime>2026-06-01T08:06:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>new4-oe07-comm-ter-azith</eventID>
+                </baseExtension>
+                <epcList>
+                    <epc>urn:epc:id:sgtin:6285074.104572.SN-TER-AZ-013</epc>
+                </epcList>
+                <action>ADD</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:commissioning</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:active</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </readPoint>
+                <bizLocation>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </bizLocation>
+                <extension>
+                    <ilmd>
+                        <cbvmda:lotNumber>LOT-AZITH-C</cbvmda:lotNumber>
+                        <cbvmda:itemExpirationDate>2027-09-30</cbvmda:itemExpirationDate>
+                    </ilmd>
+                </extension>
+            </ObjectEvent>
+
+            <!-- OE-08: Commission Product Azith - Batch C (LOT-AZITH-C, exp 2027-09-30) -->
+            <!-- GTIN 06285074045711, GCP=7, 2nd_seg=004571, len=6 -->
+            <ObjectEvent>
+                <eventTime>2026-06-01T08:07:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>new4-oe08-comm-azith-batch-c</eventID>
+                </baseExtension>
+                <epcList>
+                    <epc>urn:epc:id:sgtin:6285074.004571.SN-AZ-037</epc>
+                    <epc>urn:epc:id:sgtin:6285074.004571.SN-AZ-038</epc>
+                </epcList>
+                <action>ADD</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:commissioning</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:active</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </readPoint>
+                <bizLocation>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </bizLocation>
+                <extension>
+                    <ilmd>
+                        <cbvmda:lotNumber>LOT-AZITH-C</cbvmda:lotNumber>
+                        <cbvmda:itemExpirationDate>2027-09-30</cbvmda:itemExpirationDate>
+                    </ilmd>
+                </extension>
+            </ObjectEvent>
+
+            <!-- OE-09: Commission Product Azith - Batch D (LOT-AZITH-D, exp 2028-05-31) -->
+            <ObjectEvent>
+                <eventTime>2026-06-01T08:08:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>new4-oe09-comm-azith-batch-d</eventID>
+                </baseExtension>
+                <epcList>
+                    <epc>urn:epc:id:sgtin:6285074.004571.SN-AZ-039</epc>
+                </epcList>
+                <action>ADD</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:commissioning</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:active</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </readPoint>
+                <bizLocation>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </bizLocation>
+                <extension>
+                    <ilmd>
+                        <cbvmda:lotNumber>LOT-AZITH-D</cbvmda:lotNumber>
+                        <cbvmda:itemExpirationDate>2028-05-31</cbvmda:itemExpirationDate>
+                    </ilmd>
+                </extension>
+            </ObjectEvent>
+
+            <!-- ============================================================ -->
+            <!-- AGGREGATION EVENTS                                            -->
+            <!-- ============================================================ -->
+
+            <!-- AE-01: Pack 5x Product Para (3 batches) into SSCC 3 -->
+            <AggregationEvent>
+                <eventTime>2026-06-01T09:00:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>new4-ae01-pack-para-into-sscc3</eventID>
+                </baseExtension>
+                <parentID>urn:epc:id:sscc:6285074.1000000080</parentID>
+                <childEPCs>
+                    <epc>urn:epc:id:sgtin:6285074.002361.SN-PARA-021</epc>
+                    <epc>urn:epc:id:sgtin:6285074.002361.SN-PARA-022</epc>
+                    <epc>urn:epc:id:sgtin:6285074.002361.SN-PARA-023</epc>
+                    <epc>urn:epc:id:sgtin:6285074.002361.SN-PARA-024</epc>
+                    <epc>urn:epc:id:sgtin:6285074.002361.SN-PARA-025</epc>
+                </childEPCs>
+                <action>ADD</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:packing</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:in_progress</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </readPoint>
+                <bizLocation>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </bizLocation>
+            </AggregationEvent>
+
+            <!-- AE-02: Pack 3x Product Azith (2 batches) into Tertiary SGTIN 13 -->
+            <AggregationEvent>
+                <eventTime>2026-06-01T09:01:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>new4-ae02-pack-azith-into-ter13</eventID>
+                </baseExtension>
+                <parentID>urn:epc:id:sgtin:6285074.104572.SN-TER-AZ-013</parentID>
+                <childEPCs>
+                    <epc>urn:epc:id:sgtin:6285074.004571.SN-AZ-037</epc>
+                    <epc>urn:epc:id:sgtin:6285074.004571.SN-AZ-038</epc>
+                    <epc>urn:epc:id:sgtin:6285074.004571.SN-AZ-039</epc>
+                </childEPCs>
+                <action>ADD</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:packing</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:in_progress</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </readPoint>
+                <bizLocation>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </bizLocation>
+            </AggregationEvent>
+
+            <!-- AE-03: Pack SSCC 3 and Tertiary SGTIN 13 into SSCC 2 -->
+            <AggregationEvent>
+                <eventTime>2026-06-01T09:02:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>new4-ae03-pack-sscc3-ter13-into-sscc2</eventID>
+                </baseExtension>
+                <parentID>urn:epc:id:sscc:6285074.1000000079</parentID>
+                <childEPCs>
+                    <epc>urn:epc:id:sscc:6285074.1000000080</epc>
+                    <epc>urn:epc:id:sgtin:6285074.104572.SN-TER-AZ-013</epc>
+                </childEPCs>
+                <action>ADD</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:packing</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:in_progress</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </readPoint>
+                <bizLocation>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </bizLocation>
+            </AggregationEvent>
+
+            <!-- AE-04: Pack SSCC 2 into SSCC 1 -->
+            <AggregationEvent>
+                <eventTime>2026-06-01T09:03:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>new4-ae04-pack-sscc2-into-sscc1</eventID>
+                </baseExtension>
+                <parentID>urn:epc:id:sscc:6285074.1000000078</parentID>
+                <childEPCs>
+                    <epc>urn:epc:id:sscc:6285074.1000000079</epc>
+                </childEPCs>
+                <action>ADD</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:packing</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:in_progress</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </readPoint>
+                <bizLocation>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </bizLocation>
+            </AggregationEvent>
+
+            <!-- ============================================================ -->
+            <!-- SHIPPING EVENT                                                -->
+            <!-- Ship SSCC 1 (no bizLocation per rule 2.3)                    -->
+            <!-- ============================================================ -->
+
+            <ObjectEvent>
+                <eventTime>2026-06-01T10:00:00.000Z</eventTime>
+                <eventTimeZoneOffset>+07:00</eventTimeZoneOffset>
+                <baseExtension>
+                    <eventID>new4-oe10-ship-sscc1</eventID>
+                </baseExtension>
+                <epcList>
+                    <epc>urn:epc:id:sscc:6285074.1000000078</epc>
+                </epcList>
+                <action>OBSERVE</action>
+                <bizStep>urn:epcglobal:cbv:bizstep:shipping</bizStep>
+                <disposition>urn:epcglobal:cbv:disp:in_transit</disposition>
+                <readPoint>
+                    <id>urn:epc:id:sgln:0030000.10001.1</id>
+                </readPoint>
+                <bizTransactionList>
+                    <bizTransaction type="urn:epcglobal:cbv:btt:desadv">urn:epcglobal:cbv:bt:0030000000021:NEW4-DESADV-001</bizTransaction>
+                    <bizTransaction type="urn:epcglobal:cbv:btt:inv">urn:epcglobal:cbv:bt:0030000000021:NEW4-INV-001</bizTransaction>
+                </bizTransactionList>
+                <extension>
+                    <sourceList>
+                        <source type="urn:epcglobal:cbv:sdt:owning_party">urn:epc:id:sgln:0030000.10001.1</source>
+                        <source type="urn:epcglobal:cbv:sdt:location">urn:epc:id:sgln:0030000.10001.1</source>
+                    </sourceList>
+                    <destinationList>
+                        <destination type="urn:epcglobal:cbv:sdt:owning_party">urn:epc:id:sgln:0030000.00012.0</destination>
+                        <destination type="urn:epcglobal:cbv:sdt:location">urn:epc:id:sgln:0030000.00012.0</destination>
+                    </destinationList>
+                </extension>
+            </ObjectEvent>
+
+        </EventList>
+    </EPCISBody>
+</epcis:EPCISDocument>
+
+<!--
+=============================================================================
+PACKAGING TREE STRUCTURE
+=============================================================================
+source owning_party GLN-13: 0030000000021
+destination owning_party GLN-13: 0030000000120
+
+lv1 SSCC 1: 162850740000000786
+            || urn:epc:id:sscc:6285074.1000000078
+  └── lv2 SSCC 2: 162850740000000793
+                  || urn:epc:id:sscc:6285074.1000000079
+        ├── lv3 SSCC 3: 162850740000000809
+        │              || urn:epc:id:sscc:6285074.1000000080
+        │     ├── lv4 Product Para: 06285074023610 | SN-PARA-021 | LOT-PARA-D | 2027-11-30 [VALID]
+        │     │                     || urn:epc:id:sgtin:6285074.002361.SN-PARA-021
+        │     ├── lv4 Product Para: 06285074023610 | SN-PARA-022 | LOT-PARA-D | 2027-11-30 [VALID]
+        │     │                     || urn:epc:id:sgtin:6285074.002361.SN-PARA-022
+        │     ├── lv4 Product Para: 06285074023610 | SN-PARA-023 | LOT-PARA-E | 2028-02-28 [VALID]
+        │     │                     || urn:epc:id:sgtin:6285074.002361.SN-PARA-023
+        │     ├── lv4 Product Para: 06285074023610 | SN-PARA-024 | LOT-PARA-E | 2028-02-28 [VALID]
+        │     │                     || urn:epc:id:sgtin:6285074.002361.SN-PARA-024
+        │     └── lv4 Product Para: 06285074023610 | SN-PARA-025 | LOT-PARA-F | 2028-08-31 [VALID]
+        │                           || urn:epc:id:sgtin:6285074.002361.SN-PARA-025
+        └── lv3 Tertiary Azith: 16285074045725 | SN-TER-AZ-013 | LOT-AZITH-C | 2027-09-30 [VALID]
+                                || urn:epc:id:sgtin:6285074.104572.SN-TER-AZ-013
+              ├── lv4 Product Azith: 06285074045711 | SN-AZ-037 | LOT-AZITH-C | 2027-09-30 [VALID]
+              │                      || urn:epc:id:sgtin:6285074.004571.SN-AZ-037
+              ├── lv4 Product Azith: 06285074045711 | SN-AZ-038 | LOT-AZITH-C | 2027-09-30 [VALID]
+              │                      || urn:epc:id:sgtin:6285074.004571.SN-AZ-038
+              └── lv4 Product Azith: 06285074045711 | SN-AZ-039 | LOT-AZITH-D | 2028-05-31 [VALID]
+                                     || urn:epc:id:sgtin:6285074.004571.SN-AZ-039
+-->
